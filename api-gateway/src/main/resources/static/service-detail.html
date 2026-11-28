@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Details — Precision Auto Care</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+            surface: {
+              darker: '#090d16',
+              dark: '#0f172a',
+              card: '#17223b',
+              border: '#243456',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: linear-gradient(135deg, rgba(23, 34, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- TOP STRIP -->
+  <div class="bg-surface-dark border-b border-surface-border text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Microservices SOA Active (:8080)
+        </span>
+        <span class="text-slate-400 hidden sm:inline">Eureka Discovery :8761 • OpenFeign Inter-Service Mesh</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-300">
+        <a href="index.html#portal" class="hover:text-brand-400 text-xs font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-gauge"></i> Customer Portal
+        </a>
+        <a href="index.html" class="hover:text-brand-400 text-xs font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left"></i> Back to Main Portal
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 to-cyan-400 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-lg group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-gauge-high"></i>
+        </div>
+        <div>
+          <span class="text-xl font-bold tracking-tight text-white block">PRECISION<span class="text-brand-400 font-light">AUTO</span></span>
+          <span class="text-[10px] tracking-widest uppercase text-slate-400 block -mt-1 font-semibold">Enterprise Care & Fleet</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="index.html" class="hover:text-brand-400 transition-colors">Home</a>
+        <a href="services.html" class="text-brand-400 font-bold transition-colors">All Services</a>
+        <a href="index.html#book" class="hover:text-brand-400 transition-colors">Book Online</a>
+        <a href="index.html#tracker" class="hover:text-brand-400 transition-colors">Track Vehicle</a>
+        <a href="index.html#portal" class="hover:text-brand-400 transition-colors">Invoices</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html#book" id="bookDirectBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-cyan-500 text-slate-950 font-bold text-sm shadow-lg hover:opacity-95 transition-all">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Book This Service</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SERVICE CONTENT -->
+  <main class="flex-grow py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    
+    <!-- Breadcrumbs -->
+    <div class="flex items-center gap-2 text-xs text-slate-400 mb-8">
+      <a href="index.html" class="hover:text-brand-400">Home</a>
+      <span>/</span>
+      <a href="services.html" class="hover:text-brand-400">Services</a>
+      <span>/</span>
+      <span class="text-brand-400 font-semibold" id="crumbServiceTitle">Service Details</span>
+    </div>
+
+    <!-- Hero Card for Service -->
+    <div class="glass-card rounded-3xl p-6 sm:p-10 mb-12 shadow-2xl relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-500/10 text-brand-400 border border-brand-500/20" id="serviceBadge">
+              OEM Certified Diagnostic
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <i class="fa-solid fa-shield-check mr-1"></i> 24-Month Warranty
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight" id="serviceTitle">
+            Engine Diagnostics & ECU Tuning
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed" id="serviceDesc">
+            Deep electronic OBD-II diagnostic scanning, sensor telemetry calibration, CAN-bus integrity validation, and real-time dynamometer mapping.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 text-xs">
+            <div class="p-3 rounded-xl bg-surface-darker/60 border border-surface-border">
+              <span class="text-slate-400 block mb-0.5">Turnaround Time</span>
+              <strong class="text-white text-sm" id="serviceDuration">2 – 3 Hours</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-surface-darker/60 border border-surface-border">
+              <span class="text-slate-400 block mb-0.5">Technician Tier</span>
+              <strong class="text-white text-sm">Master ASE Certified</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-surface-darker/60 border border-surface-border col-span-2 sm:col-span-1">
+              <span class="text-slate-400 block mb-0.5">Microservice Flow</span>
+              <strong class="text-brand-400 font-mono text-xs">Booking &rarr; Record &rarr; Billing</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing Card in Rupees (₹) -->
+        <div class="lg:col-span-4 p-6 sm:p-8 rounded-2xl bg-surface-darker/90 border border-brand-500/30 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Standard Service Cost</span>
+            <div class="flex items-baseline gap-1 mt-2">
+              <span class="text-4xl font-extrabold text-white font-mono" id="servicePrice">₹11,999</span>
+              <span class="text-xs text-slate-400">+ 18% GST</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2">Inclusive of OEM electronic diagnostic telemetry report and Feign-synced digital tax invoice.</p>
+          </div>
+
+          <div class="space-y-3">
+            <a href="index.html#book" id="bookCtaBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-cyan-500 text-slate-950 font-bold text-sm shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Book Appointment (₹)</span>
+            </a>
+            <a href="services.html" class="w-full py-2.5 rounded-xl bg-surface-card hover:bg-surface-border text-slate-300 font-semibold text-xs flex items-center justify-center gap-2 transition-colors">
+              <span>View All 6 Services</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Detailed Technical Breakdown -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+      
+      <!-- Left: Step-by-Step Diagnostic Protocol -->
+      <div class="lg:col-span-2 glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-list-check text-brand-400"></i>
+          <span>Technical Execution & Diagnostic Protocol</span>
+        </h2>
+
+        <div class="space-y-6 text-xs sm:text-sm" id="serviceSteps">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Right: Included Specifications & OEM Parts -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 flex flex-col justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2 mb-6">
+            <i class="fa-solid fa-box-open text-emerald-400"></i>
+            <span>Included Deliverables</span>
+          </h2>
+
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-300" id="serviceIncluded">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-brand-500/5 border border-brand-500/20 text-xs text-slate-400 space-y-2">
+          <div class="flex items-center gap-2 text-white font-semibold">
+            <i class="fa-solid fa-shield-virus text-brand-400"></i>
+            <span>Precision Guarantee</span>
+          </div>
+          <p>Every completed operation is recorded in our microservices database with cryptographic audit logs and instant OpenFeign invoice reconciliation.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Other Services Carousel -->
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="text-xl font-bold text-white">Explore Other Services</h3>
+          <p class="text-xs text-slate-400">All services feature real-time OpenFeign telemetry and transparent Rupee pricing.</p>
+        </div>
+        <a href="services.html" class="text-brand-400 hover:text-cyan-300 text-xs font-bold flex items-center gap-1">
+          <span>View All</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="otherServicesGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-surface-darker border-t border-surface-border py-8 text-xs text-slate-500 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span>Precision Auto Care &copy; 2026. Enterprise Automotive Solutions.</span>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-brand-400">Main Portal</a>
+        <a href="services.html" class="hover:text-brand-400">Service Directory</a>
+        <a href="http://localhost:8761" target="_blank" class="hover:text-brand-400">Eureka Registry (:8761)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SERVICES_DATA = {
+      'engine-diagnostics': {
+        title: 'Engine Diagnostics & ECU Performance Tuning',
+        badge: 'OBD-II & Dyno Calibrated',
+        price: '₹11,999',
+        priceNum: 11999,
+        duration: '2 – 3 Hours',
+        desc: 'Advanced electronic powertrain diagnostics, fault-code tracing, oxygen sensor calibration, and dynamometer-verified ECU performance mapping.',
+        steps: [
+          { title: 'Step 1: High-Speed CAN-Bus Interrogation', text: 'Connect master OBD-II scanner to read live engine telemetry, misfire counts, throttle body positions, and fuel trim deviations.' },
+          { title: 'Step 2: Sensor Health & Resistance Analysis', text: 'Ohmic and waveform inspection of MAF/MAP sensors, crank position sensors, and dual wideband O2 sensors.' },
+          { title: 'Step 3: Compression & Leak-Down Audit', text: 'Individual cylinder compression testing to verify piston ring integrity and intake/exhaust valve seating.' },
+          { title: 'Step 4: Dynamic ECU Parameter Tuning', text: 'Fine-tuning ignition advance curves, air-fuel target ratios, and turbo boost maps for smooth power delivery and reduced emissions.' }
+        ],
+        included: [
+          'Full electronic diagnostic health certificate',
+          'Live dyno power & torque readout graph',
+          'Throttle body cleaning & carbon wipe',
+          'High-temp sensor recalibration',
+          'Downstream OpenFeign record sync'
+        ]
+      },
+      'periodic-maintenance': {
+        title: 'Full Periodic Maintenance & Fluid Renewal',
+        badge: 'OEM Factory Protocol',
+        price: '₹15,999',
+        priceNum: 15999,
+        duration: '3 – 4 Hours',
+        desc: 'Factory-prescribed comprehensive maintenance ensuring peak mechanical longevity, OEM warranty retention, and superior fuel efficiency.',
+        steps: [
+          { title: 'Step 1: Synthetic Oil & Engine Flush', text: 'High-temperature chemical crankcase purge followed by Motul/Castrol 100% synthetic 0W-40 / 5W-30 lubrication fill.' },
+          { title: 'Step 2: Multi-Filter Replacements', text: 'Renewal of OEM micro-particle cabin pollen filter, high-flow air intake element, and sealed cartridge oil filter.' },
+          { title: 'Step 3: Cooling & Brake Hydration Test', text: 'Refractometer inspection of glycol coolant protection down to -35°C and digital boiling point test of DOT 4/5.1 brake fluid.' },
+          { title: 'Step 4: 75-Point Chassis & Suspension Audit', text: 'Comprehensive examination of ball joints, tie rods, bushings, subframe torque specs, and tire tread depth.' }
+        ],
+        included: [
+          'Full synthetic engine oil replacement (up to 5L)',
+          'OEM oil, air, and cabin filter elements',
+          'Complete brake fluid moisture flush',
+          'Battery load test & terminal anti-corrosion treat',
+          'Digital tax invoice with itemized line items'
+        ]
+      },
+      'brake-suspension': {
+        title: 'Precision Brakes & Adaptive Suspension Overhaul',
+        badge: 'High-Performance Safety',
+        price: '₹21,999',
+        priceNum: 21999,
+        duration: '4 – 5 Hours',
+        desc: 'Complete braking system overhaul including rotor machining, ceramic pad installation, caliper rebuild, and adaptive damper calibration.',
+        steps: [
+          { title: 'Step 1: Disc Rotor & Run-Out Inspection', text: 'Digital micrometer measurement of rotor thickness variation (DTV) and dial indicator run-out testing.' },
+          { title: 'Step 2: Caliper Guide Pin & Piston Overhaul', text: 'Ultrasonic cleaning of slider pins, replacement of high-temp EPDM dust boots, and bleeding with race-spec brake fluid.' },
+          { title: 'Step 3: Ceramic Brake Pad Bedding', text: 'Installation of low-dust ceramic compound brake pads with anti-squeal shims and controlled thermal burnishing.' },
+          { title: 'Step 4: Adaptive Suspension Re-Leveling', text: 'Electronic height calibration of pneumatic air-suspension and damper solenoid response testing.' }
+        ],
+        included: [
+          'Front & rear ceramic brake pad sets',
+          'Precision rotor resurfacing or OEM replacement',
+          'High-pressure pressure bleeder fluid flush',
+          'Suspension bushing bushing lubrication',
+          'Emergency stopping distance validation certificate'
+        ]
+      },
+      'ev-care': {
+        title: 'EV & Hybrid High-Voltage Battery Telematics',
+        badge: 'High-Voltage Safety Certified',
+        price: '₹26,499',
+        priceNum: 26499,
+        duration: '4 – 6 Hours',
+        desc: 'Specialized high-voltage diagnostics for electric and plug-in hybrid drivetrains, cell balance monitoring, and inverter thermal loop servicing.',
+        steps: [
+          { title: 'Step 1: HV Isolation Resistance Test', text: 'Megohmmeter 1,000V DC isolation testing between chassis ground and high-voltage DC bus conductors.' },
+          { title: 'Step 2: Battery Cell Degradation & Delta-V Scan', text: 'Real-time telemetry analysis of every individual cell module voltage, internal resistance, and state-of-health (SoH).' },
+          { title: 'Step 3: Thermal Management Glycol Flush', text: 'Vacuum bleed and fill of dielectric cooling fluid for motor inverter, onboard charger, and battery pack heat exchanger.' },
+          { title: 'Step 4: Regenerative Braking Recalibration', text: 'Software synchronization between friction calipers and drive-motor regenerative braking curves.' }
+        ],
+        included: [
+          'Complete high-voltage safety audit certificate',
+          'Battery SoH (State of Health) diagnostic report',
+          'Coolant flush for electric inverter loop',
+          'Charging port latch & contact resistance check',
+          'Feign-synced cloud telematics logging'
+        ]
+      },
+      'transmission-service': {
+        title: 'Transmission & Driveline Service',
+        badge: 'Mechatronic Precision',
+        price: '₹19,999',
+        priceNum: 19999,
+        duration: '3 – 5 Hours',
+        desc: 'Specialized dual-clutch (DSG/PDK), torque converter automatic, and mechanical differential fluid exchange with mechatronic adaptation.',
+        steps: [
+          { title: 'Step 1: Oil Analysis & Debris Inspection', text: 'Magnetic drain plug examination for metallic particulate wear and fluid oxidation measurement.' },
+          { title: 'Step 2: Dual-Filter Cartridge Replacement', text: 'Renewal of internal transmission pan suction filter and external high-pressure mechatronic cartridge.' },
+          { title: 'Step 3: Pressurized Fluid Exchange', text: 'Low-shear OEM synthetic transmission fluid exchange at controlled operating temperature (40°C–50°C).' },
+          { title: 'Step 4: Clutch Bite-Point Software Adaptation', text: 'Computerized calibration of hydraulic solenoids and clutch engagement points for seamless shifts.' }
+        ],
+        included: [
+          'OEM synthetic transmission fluid (up to 7L)',
+          'Pan gasket & magnetic filter kit',
+          'Rear differential fluid replacement',
+          'Computer adaptation shift adaptation drive',
+          '24-Month / 20,000 km transmission warranty'
+        ]
+      },
+      'fleet-care': {
+        title: 'Commercial Fleet Preventative Care',
+        badge: 'Enterprise Logistics Uptime',
+        price: '₹34,999',
+        priceNum: 34999,
+        duration: 'Dedicated Fleet Bay',
+        desc: 'Heavy-duty preventative maintenance program for corporate commercial fleets, logistics vans, and executive shuttles with SLA turnaround.',
+        steps: [
+          { title: 'Step 1: Automated Telematics Ingestion', text: 'Batch API ingestion of vehicle odometer, fault codes, and duty cycles directly via our API Gateway.' },
+          { title: 'Step 2: Multipoint Fleet Safety Audit', text: 'Inspection of steering geometry, high-wear tires, lighting systems, and DOT regulatory compliance.' },
+          { title: 'Step 3: Comprehensive Drivetrain & Fluid Renewal', text: 'Fast-track bay servicing with standardized OEM consumables and commercial-grade lubricants.' },
+          { title: 'Step 4: Consolidated Net-30 Invoicing', text: 'Automated billing dispatch directly through the billing-service with corporate VAT/GST documentation.' }
+        ],
+        included: [
+          'Priority 4-hour express bay allocation',
+          'Multi-vehicle electronic maintenance logs',
+          'On-site 24/7 breakdown assist coverage',
+          'Consolidated monthly corporate billing report',
+          'Dedicated enterprise service advisor'
+        ]
+      }
+    };
+
+    function loadServicePage() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const serviceKey = urlParams.get('service') || 'engine-diagnostics';
+      const data = SERVICES_DATA[serviceKey] || SERVICES_DATA['engine-diagnostics'];
+
+      document.getElementById('crumbServiceTitle').innerText = data.title;
+      document.getElementById('serviceTitle').innerText = data.title;
+      document.getElementById('serviceBadge').innerText = data.badge;
+      document.getElementById('servicePrice').innerText = data.price;
+      document.getElementById('serviceDuration').innerText = data.duration;
+      document.getElementById('serviceDesc').innerText = data.desc;
+
+      // Update CTA links to pass service name to index.html#book
+      const bookUrl = `index.html?select=${encodeURIComponent(data.title)}#book`;
+      document.getElementById('bookDirectBtn').href = bookUrl;
+      document.getElementById('bookCtaBtn').href = bookUrl;
+
+      // Render steps
+      const stepsContainer = document.getElementById('serviceSteps');
+      stepsContainer.innerHTML = data.steps.map((s, idx) => `
+        <div class="p-4 rounded-xl bg-surface-darker/60 border border-surface-border">
+          <strong class="text-white block font-semibold mb-1 text-sm text-brand-400">${s.title}</strong>
+          <p class="text-slate-300">${s.text}</p>
+        </div>
+      `).join('');
+
+      // Render included
+      const incContainer = document.getElementById('serviceIncluded');
+      incContainer.innerHTML = data.included.map(item => `
+        <li class="flex items-start gap-2.5">
+          <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      // Render other services
+      const others = document.getElementById('otherServicesGrid');
+      const keys = Object.keys(SERVICES_DATA).filter(k => k !== serviceKey).slice(0, 3);
+      others.innerHTML = keys.map(k => {
+        const item = SERVICES_DATA[k];
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-brand-500/40 transition-all">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-400 block mb-1">${item.badge}</span>
+              <h4 class="text-base font-bold text-white mb-2">${item.title}</h4>
+              <p class="text-xs text-slate-400 mb-4 line-clamp-2">${item.desc}</p>
+            </div>
+            <div class="pt-4 border-t border-surface-border flex items-center justify-between">
+              <span class="text-base font-bold font-mono text-emerald-400">${item.price}</span>
+              <a href="service-detail.html?service=${k}" class="px-3 py-1.5 rounded-lg bg-surface-border hover:bg-brand-500 hover:text-slate-950 text-slate-200 text-xs font-semibold transition-all">
+                Details &rarr;
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadServicePage);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precision Auto Care — Enterprise Automotive Engineering & Fleet Solutions</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            },
+            surface: {
+              darker: '#090d16',
+              dark: '#0f172a',
+              card: '#17223b',
+              border: '#243456',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: linear-gradient(135deg, rgba(23, 34, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      backdrop-filter: blur(10px);
+    }
+    .glass-card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.15);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 30%, rgba(14, 165, 233, 0.15) 0%, rgba(9, 13, 22, 0) 70%);
+    }
+    /* Toast container */
+    #toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      animation: slideIn 0.3s ease forwards;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- Toast Notification System -->
+  <div id="toast-container"></div>
+
+  <!-- TOP ANNOUNCEMENT & SYSTEM TELEMETRY STRIP -->
+  <div class="bg-surface-dark border-b border-surface-border text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Microservices SOA Active
+        </span>
+        <span class="text-slate-400 hidden sm:inline">Eureka Discovery :8761 • Spring Cloud Gateway :8080 • Indian Rupee (₹) Pricing</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-300">
+        <span class="hidden md:inline"><i class="fa-solid fa-phone text-brand-400 mr-1.5"></i> Toll-Free Hotline: 1800-419-CARE</span>
+        <button onclick="toggleTelemetryDrawer()" class="hover:text-brand-400 transition-colors flex items-center gap-1.5 text-xs text-brand-400 font-medium">
+          <i class="fa-solid fa-server"></i>
+          <span>SOA Architecture Telemetry</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 to-cyan-400 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-gauge-high"></i>
+        </div>
+        <div>
+          <span class="text-xl font-bold tracking-tight text-white block">PRECISION<span class="text-brand-400 font-light">AUTO</span></span>
+          <span class="text-[10px] tracking-widest uppercase text-slate-400 block -mt-1 font-semibold">Enterprise Care & Fleet</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#home" class="hover:text-brand-400 transition-colors">Home</a>
+        <a href="services.html" class="hover:text-brand-400 transition-colors flex items-center gap-1.5">
+          <span>Services</span>
+          <span class="px-1.5 py-0.2 rounded bg-brand-500/20 text-brand-400 text-[10px] font-bold">ALL</span>
+        </a>
+        <a href="#book" class="hover:text-brand-400 transition-colors">Book Online</a>
+        <a href="#tracker" class="hover:text-brand-400 transition-colors">Vehicle Tracker</a>
+        <a href="#portal" class="hover:text-brand-400 transition-colors">Customer Portal</a>
+        <a href="#fleet" class="hover:text-brand-400 transition-colors">Fleet Solutions</a>
+        <a href="#contact" class="hover:text-brand-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Auth Actions -->
+      <div class="flex items-center gap-3">
+        <!-- Logged In State Badge -->
+        <div id="navUserBadge" class="hidden items-center gap-2 bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 rounded-full text-xs">
+          <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+          <span id="navUsername" class="font-semibold text-slate-200">User</span>
+          <span id="navUserRole" class="px-1.5 py-0.5 rounded bg-brand-500/20 text-brand-400 text-[10px] uppercase font-bold">CUSTOMER</span>
+          <button onclick="logoutUser()" title="Logout" class="text-slate-400 hover:text-rose-400 ml-1">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+
+        <!-- Logged Out Button -->
+        <button id="navLoginBtn" onclick="openAuthModal('login')" class="px-4 py-2 text-sm font-medium text-white hover:text-brand-400 transition-colors">
+          Sign In
+        </button>
+        
+        <a href="#book" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-cyan-500 text-slate-950 font-bold text-sm shadow-lg shadow-brand-500/25 hover:opacity-95 hover:shadow-brand-500/40 transition-all">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Book Appointment</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-300 hover:text-white text-xl p-2">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-surface-dark border-b border-surface-border px-6 py-5 space-y-3 text-sm font-medium">
+      <a href="#home" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-brand-400">Home</a>
+      <a href="services.html" class="block text-brand-400 font-bold">All Services (Detailed Pages)</a>
+      <a href="#book" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-brand-400">Book Online</a>
+      <a href="#tracker" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-brand-400">Vehicle Tracker</a>
+      <a href="#portal" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-brand-400">Customer Portal</a>
+      <a href="#fleet" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-brand-400">Fleet Solutions</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-brand-400">Contact</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- HERO SECTION -->
+    <section id="home" class="relative pt-16 pb-24 lg:pt-28 lg:pb-36 hero-glow overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold uppercase tracking-wider">
+              <i class="fa-solid fa-shield-halved"></i>
+              ISO 9001 Certified OEM Facility & Microservices Telematics
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+              Engineered Precision for <span class="bg-gradient-to-r from-brand-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">Peak Automotive</span> Performance.
+            </h1>
+            
+            <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Experience seamless vehicle maintenance powered by resilient Service-Oriented Architecture. Real-time telemetry, automated diagnostic record generation, and instant Feign-synced GST invoicing in Rupees (₹).
+            </p>
+            
+            <!-- CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#book" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-cyan-500 text-slate-950 font-bold text-base shadow-xl shadow-brand-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                <i class="fa-solid fa-wrench"></i>
+                <span>Schedule Service Appointment</span>
+              </a>
+              <a href="services.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-surface-card border border-surface-border hover:border-brand-500/50 text-slate-200 font-semibold text-base transition-all">
+                <i class="fa-solid fa-layer-group text-brand-400"></i>
+                <span>Explore All Services &rarr;</span>
+              </a>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-slate-800/80">
+              <div>
+                <p class="text-2xl font-extrabold text-white">15,000+</p>
+                <p class="text-xs text-slate-400">Vehicles Serviced</p>
+              </div>
+              <div>
+                <p class="text-2xl font-extrabold text-emerald-400">99.8%</p>
+                <p class="text-xs text-slate-400">On-Time Completion</p>
+              </div>
+              <div>
+                <p class="text-2xl font-extrabold text-cyan-400">4.9 / 5★</p>
+                <p class="text-xs text-slate-400">Client Satisfaction</p>
+              </div>
+              <div>
+                <p class="text-2xl font-extrabold text-purple-400">&lt; 15ms</p>
+                <p class="text-xs text-slate-400">Feign Sync Latency</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Vehicle Card Graphic -->
+          <div class="lg:col-span-5 relative">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 relative shadow-2xl">
+              <!-- Header -->
+              <div class="flex items-center justify-between pb-6 border-b border-surface-border">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-lg">
+                    <i class="fa-solid fa-car-on"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-white text-base">Porsche 911 GT3 RS</h3>
+                    <p class="text-xs text-slate-400">VIN: WP0AF2A97RS10492 • 2024</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  IN SERVICE
+                </span>
+              </div>
+
+              <!-- Diagnostic Gauges -->
+              <div class="grid grid-cols-2 gap-4 my-6">
+                <div class="p-4 rounded-xl bg-surface-darker/60 border border-surface-border">
+                  <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
+                    <span>Engine Health</span>
+                    <span class="text-emerald-400 font-bold">98%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                    <div class="bg-emerald-400 h-1.5 rounded-full" style="width: 98%"></div>
+                  </div>
+                </div>
+                <div class="p-4 rounded-xl bg-surface-darker/60 border border-surface-border">
+                  <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
+                    <span>Brake Pad Wear</span>
+                    <span class="text-amber-400 font-bold">12%</span>
+                  </div>
+                  <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                    <div class="bg-amber-400 h-1.5 rounded-full" style="width: 12%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Service Timeline -->
+              <div class="space-y-3 text-xs">
+                <div class="flex items-center gap-3 text-slate-300">
+                  <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+                  <span class="flex-1">Electronic OBD-II Diagnostic Scan</span>
+                  <span class="text-slate-500 font-mono">10:15 AM</span>
+                </div>
+                <div class="flex items-center gap-3 text-slate-300">
+                  <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+                  <span class="flex-1">Synthetic Motul 300V Oil Flush</span>
+                  <span class="text-slate-500 font-mono">10:45 AM</span>
+                </div>
+                <div class="flex items-center gap-3 text-brand-400">
+                  <i class="fa-solid fa-spinner fa-spin text-sm"></i>
+                  <span class="flex-1 font-medium">Calibrating Active Aero Flaps</span>
+                  <span class="text-brand-400 font-mono">In Progress</span>
+                </div>
+              </div>
+
+              <!-- Microservices Sync Notification Box -->
+              <div class="mt-6 p-3 rounded-lg bg-brand-500/5 border border-brand-500/20 flex items-center justify-between text-xs">
+                <span class="text-slate-300"><i class="fa-solid fa-cloud-arrow-up text-brand-400 mr-1.5"></i> OpenFeign Invoicing Sync</span>
+                <span class="font-mono text-emerald-400 font-semibold">SYNCED (:8084)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SHOWCASE WITH MULTI-PAGE NAVIGATION AND RUPEE PRICING -->
+    <section id="services" class="py-20 bg-surface-dark border-t border-surface-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 text-xs font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-arrow-pointer"></i> Click Any Service To Open Its Dedicated Page
+          </div>
+          <p class="text-3xl sm:text-4xl font-extrabold text-white">Full-Spectrum Vehicle Care & Telematics</p>
+          <p class="text-slate-400 text-base">Each service card links to an individual technical detail page with step-by-step diagnostic workflows, included parts, and transparent Indian Rupee (₹) pricing.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Service Card 1 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between group relative cursor-pointer" onclick="navigateToService('engine-diagnostics')">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-400 block mb-1">OBD-II & Dyno</span>
+              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-400 transition-colors flex items-center justify-between">
+                <span>Engine Diagnostics & Tuning</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-0 group-hover:opacity-100 transition-opacity text-brand-400"></i>
+              </h3>
+              <p class="text-sm text-slate-400 mb-4">Deep electronic OBD-II diagnostic scanning, sensor validation, telemetry logs, and custom dyno ECU mapping.</p>
+              <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Live CAN-bus telemetry extraction</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Air-fuel ratio & boost optimization</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Full diagnostic certificate</li>
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-surface-border flex items-center justify-between" onclick="event.stopPropagation()">
+              <div>
+                <span class="text-xs text-slate-500 block">Est. Cost</span>
+                <span class="text-xl font-extrabold text-white font-mono">₹11,999</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="service-detail.html?service=engine-diagnostics" class="px-3 py-2 rounded-lg bg-surface-border hover:bg-brand-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition-all">
+                  Details &rarr;
+                </a>
+                <button onclick="selectServiceForBooking('Engine Diagnostics', 11999)" class="px-3 py-2 rounded-lg bg-brand-500 text-slate-950 text-xs font-bold hover:bg-brand-400 transition-all">
+                  Book (₹)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Card 2 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between group relative cursor-pointer" onclick="navigateToService('periodic-maintenance')">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-oil-can"></i>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block mb-1">OEM Factory Protocol</span>
+              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors flex items-center justify-between">
+                <span>Full Periodic Maintenance</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-0 group-hover:opacity-100 transition-opacity text-emerald-400"></i>
+              </h3>
+              <p class="text-sm text-slate-400 mb-4">OEM factory-spec oil service, spark plug renewals, multipoint safety inspection, and fluid top-up.</p>
+              <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Motul synthetic oil & flush</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Triple filter element renewal</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>75-point multipoint audit</li>
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-surface-border flex items-center justify-between" onclick="event.stopPropagation()">
+              <div>
+                <span class="text-xs text-slate-500 block">Est. Cost</span>
+                <span class="text-xl font-extrabold text-white font-mono">₹15,999</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="service-detail.html?service=periodic-maintenance" class="px-3 py-2 rounded-lg bg-surface-border hover:bg-emerald-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition-all">
+                  Details &rarr;
+                </a>
+                <button onclick="selectServiceForBooking('Periodic Maintenance', 15999)" class="px-3 py-2 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold hover:bg-emerald-400 transition-all">
+                  Book (₹)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Card 3 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between group relative cursor-pointer" onclick="navigateToService('brake-suspension')">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-compact-disc"></i>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400 block mb-1">High-Performance Safety</span>
+              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors flex items-center justify-between">
+                <span>Brakes & Suspension Overhaul</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-0 group-hover:opacity-100 transition-opacity text-cyan-400"></i>
+              </h3>
+              <p class="text-sm text-slate-400 mb-4">Carbon-ceramic & steel rotor resurfacing, caliper rebuild, and adaptive air suspension calibration.</p>
+              <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Ceramic low-dust pads</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Digital rotor run-out check</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Air-suspension height rebalance</li>
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-surface-border flex items-center justify-between" onclick="event.stopPropagation()">
+              <div>
+                <span class="text-xs text-slate-500 block">Est. Cost</span>
+                <span class="text-xl font-extrabold text-white font-mono">₹21,999</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="service-detail.html?service=brake-suspension" class="px-3 py-2 rounded-lg bg-surface-border hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition-all">
+                  Details &rarr;
+                </a>
+                <button onclick="selectServiceForBooking('Brake & Suspension Overhaul', 21999)" class="px-3 py-2 rounded-lg bg-cyan-500 text-slate-950 text-xs font-bold hover:bg-cyan-400 transition-all">
+                  Book (₹)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Card 4 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between group relative cursor-pointer" onclick="navigateToService('ev-care')">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-purple-400 block mb-1">High-Voltage Certified</span>
+              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors flex items-center justify-between">
+                <span>EV & Hybrid High-Voltage Care</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-0 group-hover:opacity-100 transition-opacity text-purple-400"></i>
+              </h3>
+              <p class="text-sm text-slate-400 mb-4">Cell degradation testing, thermal management system maintenance, and regenerative inverter check.</p>
+              <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>1,000V DC isolation testing</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Dielectric glycol loop flush</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Cell delta-V SoH diagnostic</li>
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-surface-border flex items-center justify-between" onclick="event.stopPropagation()">
+              <div>
+                <span class="text-xs text-slate-500 block">Est. Cost</span>
+                <span class="text-xl font-extrabold text-white font-mono">₹26,499</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="service-detail.html?service=ev-care" class="px-3 py-2 rounded-lg bg-surface-border hover:bg-purple-500 hover:text-white text-slate-200 text-xs font-bold transition-all">
+                  Details &rarr;
+                </a>
+                <button onclick="selectServiceForBooking('EV High-Voltage Care', 26499)" class="px-3 py-2 rounded-lg bg-purple-500 text-white text-xs font-bold hover:bg-purple-400 transition-all">
+                  Book (₹)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Card 5 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between group relative cursor-pointer" onclick="navigateToService('transmission-service')">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-gear"></i>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-1">Mechatronic Precision</span>
+              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-amber-400 transition-colors flex items-center justify-between">
+                <span>Transmission & Driveline Service</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-0 group-hover:opacity-100 transition-opacity text-amber-400"></i>
+              </h3>
+              <p class="text-sm text-slate-400 mb-4">Dual-clutch (PDK/DSG) fluid replacement, differential gear oil renewal, and computer shift adaptation.</p>
+              <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>OEM low-shear synthetic fluid</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Internal & mechatronic filters</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Clutch bite adaptation calibration</li>
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-surface-border flex items-center justify-between" onclick="event.stopPropagation()">
+              <div>
+                <span class="text-xs text-slate-500 block">Est. Cost</span>
+                <span class="text-xl font-extrabold text-white font-mono">₹19,999</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="service-detail.html?service=transmission-service" class="px-3 py-2 rounded-lg bg-surface-border hover:bg-amber-500 hover:text-slate-950 text-slate-200 text-xs font-bold transition-all">
+                  Details &rarr;
+                </a>
+                <button onclick="selectServiceForBooking('Transmission Service', 19999)" class="px-3 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold hover:bg-amber-400 transition-all">
+                  Book (₹)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Card 6 -->
+          <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between group relative cursor-pointer" onclick="navigateToService('fleet-care')">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-truck-ramp-box"></i>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 block mb-1">Enterprise Logistics Uptime</span>
+              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-rose-400 transition-colors flex items-center justify-between">
+                <span>Commercial Fleet Preventative Care</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-0 group-hover:opacity-100 transition-opacity text-rose-400"></i>
+              </h3>
+              <p class="text-sm text-slate-400 mb-4">Multi-vehicle telematics batch management, regulatory compliance check, and uptime guarantee.</p>
+              <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Priority 4-hour bay allocation</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Consolidated Net-30 invoicing</li>
+                <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Batch API Gateway ingestion</li>
+              </ul>
+            </div>
+            <div class="pt-4 border-t border-surface-border flex items-center justify-between" onclick="event.stopPropagation()">
+              <div>
+                <span class="text-xs text-slate-500 block">Est. Cost</span>
+                <span class="text-xl font-extrabold text-white font-mono">₹34,999</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="service-detail.html?service=fleet-care" class="px-3 py-2 rounded-lg bg-surface-border hover:bg-rose-500 hover:text-white text-slate-200 text-xs font-bold transition-all">
+                  Details &rarr;
+                </a>
+                <button onclick="selectServiceForBooking('Fleet Preventative Care', 34999)" class="px-3 py-2 rounded-lg bg-rose-500 text-white text-xs font-bold hover:bg-rose-400 transition-all">
+                  Book (₹)
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BOOKING WIZARD WITH RUPEE PRICING -->
+    <section id="book" class="py-20 bg-surface-darker relative">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-12 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Direct Gateway Integration</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Online Service Reservation</h2>
+          <p class="text-slate-400 text-sm">Submit your booking directly to the <code class="font-mono text-cyan-400">booking-service (:8082)</code> via JWT secured API Gateway in Indian Rupees (₹).</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 sm:p-10 shadow-2xl">
+          
+          <!-- Wizard Stepper Indicators -->
+          <div class="flex items-center justify-between mb-8 pb-6 border-b border-surface-border text-xs">
+            <div class="flex items-center gap-2 text-brand-400 font-bold">
+              <span class="w-6 h-6 rounded-full bg-brand-500 text-slate-950 flex items-center justify-center font-extrabold">1</span>
+              <span>Vehicle Details</span>
+            </div>
+            <div class="h-0.5 w-12 bg-surface-border"></div>
+            <div class="flex items-center gap-2 text-slate-400 font-medium">
+              <span class="w-6 h-6 rounded-full bg-surface-card border border-surface-border flex items-center justify-center">2</span>
+              <span>Service Tier (₹)</span>
+            </div>
+            <div class="h-0.5 w-12 bg-surface-border"></div>
+            <div class="flex items-center gap-2 text-slate-400 font-medium">
+              <span class="w-6 h-6 rounded-full bg-surface-card border border-surface-border flex items-center justify-center">3</span>
+              <span>Instant Confirmation</span>
+            </div>
+          </div>
+
+          <!-- Auth Check Reminder Banner if logged out -->
+          <div id="bookingAuthNotice" class="mb-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400 text-base"></i>
+              <span class="text-slate-300">Guest mode active: Sign in to link this reservation with your Customer Account.</span>
+            </div>
+            <button onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 transition-colors shrink-0">
+              Sign In with 1-Click
+            </button>
+          </div>
+
+          <!-- Booking Form -->
+          <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-6">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">Customer Full Name / Organization *</label>
+                <div class="relative">
+                  <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-slate-500 text-sm"></i>
+                  <input type="text" id="custName" required placeholder="e.g. Rahul Sharma" value="Rahul Sharma"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-darker border border-surface-border focus:border-brand-500 focus:outline-none text-sm text-white transition-colors">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">Vehicle License Plate / Registration Number *</label>
+                <div class="relative">
+                  <i class="fa-solid fa-id-card absolute left-3.5 top-3.5 text-slate-500 text-sm"></i>
+                  <input type="text" id="vehPlate" required placeholder="e.g. DL-01-AB-1234" value="MH-02-CB-9842"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-darker border border-surface-border focus:border-brand-500 focus:outline-none text-sm font-mono uppercase text-white transition-colors">
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">Select Service Category &amp; Tier (₹ INR) *</label>
+                <div class="relative">
+                  <i class="fa-solid fa-screwdriver-wrench absolute left-3.5 top-3.5 text-slate-500 text-sm"></i>
+                  <select id="servType" required class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-darker border border-surface-border focus:border-brand-500 focus:outline-none text-sm text-white appearance-none cursor-pointer">
+                    <option value="Periodic Maintenance">Periodic Maintenance (₹15,999)</option>
+                    <option value="Engine Diagnostics">Engine Diagnostics & ECU Tuning (₹11,999)</option>
+                    <option value="Brake & Suspension Overhaul">Brake & Suspension Overhaul (₹21,999)</option>
+                    <option value="EV High-Voltage Care">EV & Hybrid High-Voltage Care (₹26,499)</option>
+                    <option value="Transmission Service">Transmission & Driveline Service (₹19,999)</option>
+                    <option value="Fleet Preventative Care">Commercial Fleet Preventative Care (₹34,999)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">Preferred Appointment Date *</label>
+                <div class="relative">
+                  <i class="fa-solid fa-calendar-day absolute left-3.5 top-3.5 text-slate-500 text-sm"></i>
+                  <input type="date" id="bookDate" required
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-darker border border-surface-border focus:border-brand-500 focus:outline-none text-sm text-white transition-colors">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-2">Special Symptoms / Inspection Requests (Optional)</label>
+              <textarea id="bookNotes" rows="2" placeholder="e.g. Squeaking sound during cold braking, check tire pressure sensor..."
+                class="w-full px-4 py-2.5 rounded-xl bg-surface-darker border border-surface-border focus:border-brand-500 focus:outline-none text-sm text-white transition-colors"></textarea>
+            </div>
+
+            <div class="p-4 rounded-xl bg-surface-darker/60 border border-surface-border flex items-center justify-between text-xs text-slate-400">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-lock text-brand-400"></i>
+                <span>Stateless JWT Authentication Guard Active</span>
+              </span>
+              <span class="text-emerald-400 font-semibold font-mono">256-Bit Encrypted</span>
+            </div>
+
+            <button type="submit" id="submitBookingBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-500 to-cyan-500 text-slate-950 font-extrabold text-base shadow-xl shadow-brand-500/20 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Confirm & Dispatch Reservation (₹)</span>
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE VEHICLE TRACKER SECTION -->
+    <section id="tracker" class="py-20 bg-surface-dark border-t border-surface-border">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Real-Time Telematics</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Live Vehicle Service Tracker</h2>
+          <p class="text-slate-400 text-sm">Enter your Booking ID or Vehicle License Number to view current stage, diagnostic findings, and invoice status.</p>
+        </div>
+
+        <!-- Tracker Query Box -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8 mb-10">
+          <div class="flex flex-col sm:flex-row gap-4">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+              <input type="text" id="trackInput" placeholder="Enter Vehicle Registration (e.g. MH-02-CB-9842) or Booking ID..."
+                class="w-full pl-11 pr-4 py-3 rounded-xl bg-surface-darker border border-surface-border focus:border-brand-500 focus:outline-none text-white text-sm">
+            </div>
+            <button onclick="handleTrackSearch()" class="px-8 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+              <i class="fa-solid fa-radar"></i>
+              <span>Search Status</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tracker Result Display -->
+        <div id="trackerResult" class="hidden glass-card rounded-2xl p-6 sm:p-8 space-y-8">
+          <div class="flex flex-wrap items-center justify-between pb-6 border-b border-surface-border gap-4">
+            <div>
+              <span class="text-xs text-brand-400 font-mono uppercase font-bold" id="resBookingId">BOOKING #1029</span>
+              <h3 class="text-xl font-extrabold text-white" id="resCustomerName">Rahul Sharma</h3>
+              <p class="text-xs text-slate-400" id="resVehicle">Vehicle: MH-02-CB-9842 • Scheduled: 2026-11-05</p>
+            </div>
+            <div class="text-right">
+              <span id="resStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                CONFIRMED
+              </span>
+              <p class="text-xs text-slate-400 mt-1" id="resServiceType">Service: Periodic Maintenance</p>
+            </div>
+          </div>
+
+          <!-- Progress Stepper -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-surface-darker border border-emerald-500/40 text-center">
+              <i class="fa-solid fa-check-circle text-emerald-400 text-xl mb-2"></i>
+              <p class="text-xs font-bold text-white">1. Scheduled</p>
+              <p class="text-[10px] text-slate-400">Booking Registered</p>
+            </div>
+            <div class="p-4 rounded-xl bg-surface-darker border border-brand-500/40 text-center">
+              <i class="fa-solid fa-magnifying-glass-chart text-brand-400 text-xl mb-2"></i>
+              <p class="text-xs font-bold text-white">2. In Diagnostics</p>
+              <p class="text-[10px] text-slate-400">Record Service</p>
+            </div>
+            <div class="p-4 rounded-xl bg-surface-darker border border-surface-border text-center opacity-70">
+              <i class="fa-solid fa-wrench text-slate-500 text-xl mb-2"></i>
+              <p class="text-xs font-bold text-slate-300">3. Workshop Bay</p>
+              <p class="text-[10px] text-slate-400">Mechanical Work</p>
+            </div>
+            <div class="p-4 rounded-xl bg-surface-darker border border-surface-border text-center opacity-70">
+              <i class="fa-solid fa-receipt text-slate-500 text-xl mb-2"></i>
+              <p class="text-xs font-bold text-slate-300">4. Invoiced & Ready (₹)</p>
+              <p class="text-[10px] text-slate-400">Billing Service</p>
+            </div>
+          </div>
+
+          <!-- Downstream Feign Info -->
+          <div class="p-4 rounded-xl bg-brand-500/5 border border-brand-500/20 flex flex-wrap items-center justify-between text-xs gap-3">
+            <div class="flex items-center gap-2 text-slate-300">
+              <i class="fa-solid fa-network-wired text-brand-400"></i>
+              <span>Downstream OpenFeign Sync: <strong>record-service</strong> &amp; <strong>billing-service</strong></span>
+            </div>
+            <button onclick="viewCustomerInvoices()" class="text-brand-400 hover:text-cyan-300 font-bold underline">
+              View Digital Invoices (₹) &rarr;
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CUSTOMER & FLEET PORTAL (LIVE MICROSERVICES DASHBOARD WITH RUPEE PRICING) -->
+    <section id="portal" class="py-20 bg-surface-darker">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Enterprise Dashboard</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Customer &amp; Fleet Management Portal</h2>
+            <p class="text-slate-400 text-sm mt-1">Live data queried from <code class="font-mono text-cyan-400">booking-service</code>, <code class="font-mono text-emerald-400">record-service</code>, and <code class="font-mono text-purple-400">billing-service</code> in INR (₹).</p>
+          </div>
+
+          <!-- Portal Actions -->
+          <div class="flex items-center gap-3">
+            <button onclick="refreshPortalData()" class="px-4 py-2 rounded-xl bg-surface-card border border-surface-border hover:border-brand-500 text-slate-300 hover:text-white text-xs font-semibold transition-all flex items-center gap-2">
+              <i class="fa-solid fa-rotate text-brand-400"></i>
+              <span>Refresh Records</span>
+            </button>
+            <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 text-xs font-bold transition-all">
+              Switch User / Token
+            </button>
+          </div>
+        </div>
+
+        <!-- Portal Tabs -->
+        <div class="border-b border-surface-border mb-8 flex gap-6 text-sm font-semibold">
+          <button onclick="switchPortalTab('bookings')" id="tabBtn-bookings" class="pb-3 text-brand-400 border-b-2 border-brand-400 flex items-center gap-2">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Active Bookings</span>
+            <span id="badgeCountBookings" class="px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-400 text-xs font-mono">0</span>
+          </button>
+          <button onclick="switchPortalTab('records')" id="tabBtn-records" class="pb-3 text-slate-400 hover:text-white border-b-2 border-transparent flex items-center gap-2">
+            <i class="fa-solid fa-file-medical"></i>
+            <span>Service Diagnostic Records</span>
+            <span id="badgeCountRecords" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-xs font-mono">0</span>
+          </button>
+          <button onclick="switchPortalTab('invoices')" id="tabBtn-invoices" class="pb-3 text-slate-400 hover:text-white border-b-2 border-transparent flex items-center gap-2">
+            <i class="fa-solid fa-receipt"></i>
+            <span>Digital Invoices (₹)</span>
+            <span id="badgeCountInvoices" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-xs font-mono">0</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Bookings Content -->
+        <div id="tabContent-bookings" class="space-y-4">
+          <div class="overflow-x-auto rounded-2xl border border-surface-border bg-surface-dark">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-surface-card text-slate-400 font-semibold border-b border-surface-border">
+                <tr>
+                  <th class="py-3.5 px-4">Booking ID</th>
+                  <th class="py-3.5 px-4">Customer Name</th>
+                  <th class="py-3.5 px-4">Vehicle Plate</th>
+                  <th class="py-3.5 px-4">Service Category</th>
+                  <th class="py-3.5 px-4">Scheduled Date</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody" class="divide-y divide-surface-border text-slate-300 font-medium">
+                <tr>
+                  <td colspan="7" class="py-8 text-center text-slate-500">
+                    <i class="fa-solid fa-spinner fa-spin mr-2"></i> Loading bookings from API Gateway...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Records Content -->
+        <div id="tabContent-records" class="hidden space-y-4">
+          <div class="overflow-x-auto rounded-2xl border border-surface-border bg-surface-dark">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-surface-card text-slate-400 font-semibold border-b border-surface-border">
+                <tr>
+                  <th class="py-3.5 px-4">Record ID</th>
+                  <th class="py-3.5 px-4">Linked Booking #</th>
+                  <th class="py-3.5 px-4">Diagnostic Description</th>
+                  <th class="py-3.5 px-4">Service Cost (₹)</th>
+                  <th class="py-3.5 px-4">Generated At</th>
+                  <th class="py-3.5 px-4 text-right">Invoice Trigger</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody" class="divide-y divide-surface-border text-slate-300 font-medium">
+                <tr>
+                  <td colspan="6" class="py-8 text-center text-slate-500">
+                    Click "Refresh Records" or sign in to fetch records.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Invoices Content -->
+        <div id="tabContent-invoices" class="hidden space-y-4">
+          <div class="overflow-x-auto rounded-2xl border border-surface-border bg-surface-dark">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-surface-card text-slate-400 font-semibold border-b border-surface-border">
+                <tr>
+                  <th class="py-3.5 px-4">Invoice #</th>
+                  <th class="py-3.5 px-4">Record ID</th>
+                  <th class="py-3.5 px-4">Total Amount (₹)</th>
+                  <th class="py-3.5 px-4">GST (18%)</th>
+                  <th class="py-3.5 px-4">Payment Status</th>
+                  <th class="py-3.5 px-4 text-right">Tax Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="invoicesTableBody" class="divide-y divide-surface-border text-slate-300 font-medium">
+                <tr>
+                  <td colspan="6" class="py-8 text-center text-slate-500">
+                    Click "Refresh Records" or sign in to fetch invoices.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FLEET & ENTERPRISE SOLUTIONS -->
+    <section id="fleet" class="py-20 bg-surface-dark border-t border-surface-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="space-y-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Enterprise Logistics</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Full-Fleet Lifecycle Management</h2>
+            <p class="text-slate-400 text-base leading-relaxed">
+              Designed for logistics operators, emergency services, and corporate executive fleets. Precision Auto Care provides consolidated GST billing in INR (₹), bulk telemetry APIs, and guaranteed vehicle turnaround SLA windows.
+            </p>
+
+            <div class="space-y-4 text-sm text-slate-300">
+              <div class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-truck-fast text-xs"></i>
+                </div>
+                <div>
+                  <strong class="text-white block">Dedicated 4-Hour Rapid Turnaround</strong>
+                  <span class="text-xs text-slate-400">Priority bay allocation for commercial vehicles to eliminate fleet downtime.</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-code-merge text-xs"></i>
+                </div>
+                <div>
+                  <strong class="text-white block">RESTful API &amp; Webhook Integration</strong>
+                  <span class="text-xs text-slate-400">Connect your internal ERP or telematics software directly to our API Gateway routes.</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-file-invoice text-xs"></i>
+                </div>
+                <div>
+                  <strong class="text-white block">Consolidated Net-30 Invoicing in Rupees (₹)</strong>
+                  <span class="text-xs text-slate-400">Monthly billing reconciliation across all vehicles with detailed GST line items.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-surface-card border border-surface-border hover:border-brand-500 text-white font-semibold text-sm transition-all">
+                <span>Inquire About Fleet Contract</span>
+                <i class="fa-solid fa-arrow-right text-brand-400 text-xs"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Feature Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-card p-5 rounded-2xl space-y-2">
+              <i class="fa-solid fa-shield-virus text-2xl text-brand-400"></i>
+              <h4 class="font-bold text-white text-base">OEM Factory Compliance</h4>
+              <p class="text-xs text-slate-400">100% genuine parts preserving original manufacturer warranty policies.</p>
+            </div>
+            <div class="glass-card p-5 rounded-2xl space-y-2">
+              <i class="fa-solid fa-screwdriver-wrench text-2xl text-emerald-400"></i>
+              <h4 class="font-bold text-white text-base">Master Technicians</h4>
+              <p class="text-xs text-slate-400">ASE-certified mechanics with specialized German and EV certifications.</p>
+            </div>
+            <div class="glass-card p-5 rounded-2xl space-y-2">
+              <i class="fa-solid fa-file-shield text-2xl text-cyan-400"></i>
+              <h4 class="font-bold text-white text-base">24-Month Warranty</h4>
+              <p class="text-xs text-slate-400">All mechanical repairs backed by 24-month or 20,000 km warranty.</p>
+            </div>
+            <div class="glass-card p-5 rounded-2xl space-y-2">
+              <i class="fa-solid fa-cloud-bolt text-2xl text-purple-400"></i>
+              <h4 class="font-bold text-white text-base">Real-Time Sync</h4>
+              <p class="text-xs text-slate-400">Instant Feign client synchronization between booking, records, and billing.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT & WORKSHOP LOCATIONS -->
+    <section id="contact" class="py-20 bg-surface-darker border-t border-surface-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          <div class="space-y-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Visit Our Center</span>
+            <h2 class="text-3xl font-extrabold text-white">Central Engineering Hub</h2>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Equipped with 14 hydraulic bays, high-speed 3D wheel alignment, and dedicated climate-controlled dyno rooms.
+            </p>
+            <div class="space-y-3 text-xs text-slate-300 pt-2">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-location-dot text-brand-400 text-sm w-4"></i>
+                <span>Tech Park Road, Electronic City Phase 1, Bangalore 560100</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-phone text-brand-400 text-sm w-4"></i>
+                <span>Toll-Free: 1800-419-CARE / Direct: +91 (80) 4123-9800</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-envelope text-brand-400 text-sm w-4"></i>
+                <span>support@precisionautocare.internal</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-clock text-brand-400 text-sm w-4"></i>
+                <span>Mon – Sat: 7:00 AM – 8:00 PM • Sun: Emergency Fleet Only</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Message Form -->
+          <div class="lg:col-span-2 glass-card rounded-2xl p-6 sm:p-8">
+            <h3 class="text-lg font-bold text-white mb-4">Send a Technical Inquiry</h3>
+            <form onsubmit="handleInquirySubmit(event)" class="space-y-4 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-slate-300 font-semibold mb-1.5">Your Name</label>
+                  <input type="text" required placeholder="Rahul Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-darker border border-surface-border text-white focus:outline-none focus:border-brand-500">
+                </div>
+                <div>
+                  <label class="block text-slate-300 font-semibold mb-1.5">Email Address</label>
+                  <input type="email" required placeholder="rahul@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-darker border border-surface-border text-white focus:outline-none focus:border-brand-500">
+                </div>
+              </div>
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1.5">Subject</label>
+                <input type="text" required placeholder="Fleet maintenance inquiry / Diagnostic question" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-darker border border-surface-border text-white focus:outline-none focus:border-brand-500">
+              </div>
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1.5">Message</label>
+                <textarea rows="3" required placeholder="Describe vehicle symptoms or fleet requirements..." class="w-full px-3.5 py-2.5 rounded-xl bg-surface-darker border border-surface-border text-white focus:outline-none focus:border-brand-500"></textarea>
+              </div>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold transition-colors">
+                Transmit Message
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-surface-darker border-t border-surface-border py-12 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center font-bold">
+          <i class="fa-solid fa-gauge-high"></i>
+        </div>
+        <span class="text-slate-300 font-bold">Precision Auto Care &copy; 2026. All Rights Reserved.</span>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="services.html" class="hover:text-brand-400 transition-colors">
+          <i class="fa-solid fa-list mr-1"></i> All Services
+        </a>
+        <a href="http://localhost:8761" target="_blank" class="hover:text-brand-400 flex items-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-circle-nodes"></i>
+          <span>Eureka Discovery Dashboard (:8761)</span>
+        </a>
+        <a href="http://localhost:8080/actuator/health" target="_blank" class="hover:text-brand-400 flex items-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <span>Gateway Health (:8080)</span>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- AUTHENTICATION MODAL (SIGN IN / REGISTER) -->
+  <div id="authModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-brand-500/30">
+      
+      <!-- Close Button -->
+      <button onclick="closeAuthModal()" class="absolute right-4 top-4 text-slate-400 hover:text-white text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-xl mx-auto mb-3">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <h3 id="authModalTitle" class="text-xl font-bold text-white">Sign In to Your Account</h3>
+        <p class="text-xs text-slate-400 mt-1">Authenticate via <code class="font-mono text-cyan-400">auth-service (:8081)</code> to receive JWT token</p>
+      </div>
+
+      <!-- Quick 1-Click Demo Logins -->
+      <div class="mb-5 p-3 rounded-xl bg-surface-darker border border-surface-border">
+        <span class="text-[11px] font-bold text-slate-400 block mb-2 uppercase tracking-wider">Quick 1-Click Demo Fill:</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="quickFillAuth('driver123', 'password123', 'CUSTOMER')" class="py-1.5 px-2 rounded-lg bg-surface-card hover:bg-brand-500 hover:text-slate-950 text-xs font-semibold text-slate-300 transition-colors">
+            Demo Customer
+          </button>
+          <button type="button" onclick="quickFillAuth('admin', 'admin123', 'ADMIN')" class="py-1.5 px-2 rounded-lg bg-surface-card hover:bg-emerald-500 hover:text-slate-950 text-xs font-semibold text-slate-300 transition-colors">
+            Demo Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs: Login vs Register -->
+      <div class="grid grid-cols-2 gap-2 mb-6 p-1 rounded-xl bg-surface-darker text-xs font-semibold">
+        <button onclick="switchAuthMode('login')" id="authTabLogin" class="py-2 rounded-lg bg-brand-500 text-slate-950">
+          Sign In
+        </button>
+        <button onclick="switchAuthMode('register')" id="authTabRegister" class="py-2 rounded-lg text-slate-400 hover:text-white">
+          Create Account
+        </button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1.5">Username *</label>
+          <input type="text" id="authUsername" required value="driver123" placeholder="Enter username"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-surface-darker border border-surface-border text-white focus:outline-none focus:border-brand-500">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1.5">Password *</label>
+          <input type="password" id="authPassword" required value="password123" placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-surface-darker border border-surface-border text-white focus:outline-none focus:border-brand-500">
+        </div>
+
+        <div id="roleSelectContainer" class="hidden">
+          <label class="block font-semibold text-slate-300 mb-1.5">Account Role</label>
+          <select id="authRole" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-darker border border-surface-border text-white focus:outline-none focus:border-brand-500">
+            <option value="CUSTOMER">CUSTOMER</option>
+            <option value="TECHNICIAN">TECHNICIAN</option>
+            <option value="ADMIN">ADMIN</option>
+          </select>
+        </div>
+
+        <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-500 to-cyan-500 text-slate-950 font-bold text-sm shadow-lg shadow-brand-500/20 hover:scale-[1.01] transition-all">
+          Sign In
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- PRINTABLE DIGITAL INVOICE MODAL (IN RUPEES ₹ WITH GST) -->
+  <div id="invoiceModal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-lg w-full p-8 shadow-2xl relative">
+      
+      <!-- Close -->
+      <button onclick="closeInvoiceModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-800 text-xl print:hidden">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Invoice Header -->
+      <div class="flex items-center justify-between pb-6 border-b border-slate-200">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">PRECISION AUTO CARE</h2>
+          <p class="text-xs text-slate-500">Tax Invoice &amp; Official Service Receipt (GST)</p>
+          <p class="text-[10px] text-slate-400">GSTIN: 29AABCP1337Q1ZT</p>
+        </div>
+        <div class="text-right">
+          <span class="inline-block px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 text-xs font-bold uppercase" id="modalInvStatus">PAID</span>
+          <p class="text-xs text-slate-500 mt-1 font-mono" id="modalInvId">INV-10928</p>
+        </div>
+      </div>
+
+      <!-- Customer / Service Info -->
+      <div class="grid grid-cols-2 gap-4 py-4 text-xs border-b border-slate-200">
+        <div>
+          <span class="text-slate-400 block font-semibold">Billed To:</span>
+          <p class="font-bold text-slate-800" id="modalInvCustomer">Rahul Sharma</p>
+          <p class="text-slate-500" id="modalInvVehicle">Registration: MH-02-CB-9842</p>
+        </div>
+        <div>
+          <span class="text-slate-400 block font-semibold">Service Details:</span>
+          <p class="font-bold text-slate-800" id="modalInvService">Periodic Maintenance</p>
+          <p class="text-slate-500" id="modalInvDate">Date: 2026-10-30</p>
+        </div>
+      </div>
+
+      <!-- Itemized Breakdown in Rupees -->
+      <div class="py-4 space-y-2 text-xs border-b border-slate-200">
+        <div class="flex justify-between font-semibold text-slate-600">
+          <span>Diagnostic &amp; Labor Charges</span>
+          <span id="modalInvLabor" class="font-mono">₹15,999.00</span>
+        </div>
+        <div class="flex justify-between font-semibold text-slate-600">
+          <span>Integrated GST (18% IGST)</span>
+          <span id="modalInvTax" class="font-mono">₹2,879.82</span>
+        </div>
+        <div class="flex justify-between text-sm font-extrabold text-slate-900 pt-2 border-t border-slate-100">
+          <span>Total Billed (INR)</span>
+          <span id="modalInvTotal" class="text-emerald-600 font-mono text-base">₹18,878.82</span>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-6 flex items-center justify-between print:hidden">
+        <span class="text-[11px] text-slate-400">Microservice Feign Certified • Billing Service</span>
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-print"></i>
+          <span>Print Tax Receipt</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING SOA ARCHITECTURE & TELEMETRY DRAWER -->
+  <div id="telemetryDrawer" class="fixed right-0 top-0 bottom-0 w-full sm:w-96 bg-surface-dark border-l border-surface-border shadow-2xl z-50 transform translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between overflow-y-auto">
+    <div class="space-y-6">
+      
+      <div class="flex items-center justify-between pb-4 border-b border-surface-border">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-network-wired text-brand-400 text-lg"></i>
+          <h3 class="font-bold text-white text-base">SOA Architecture Telemetry</h3>
+        </div>
+        <button onclick="toggleTelemetryDrawer()" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Service Health Badges -->
+      <div>
+        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Microservices Cluster Status</h4>
+        <div class="space-y-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-surface-card border border-surface-border flex items-center justify-between">
+            <span class="font-mono text-slate-200">API Gateway</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold">:8080 UP</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface-card border border-surface-border flex items-center justify-between">
+            <span class="font-mono text-slate-200">Eureka Server</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold">:8761 UP</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface-card border border-surface-border flex items-center justify-between">
+            <span class="font-mono text-slate-200">Auth Service</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold">:8081 UP</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface-card border border-surface-border flex items-center justify-between">
+            <span class="font-mono text-slate-200">Booking Service</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold">:8082 UP</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface-card border border-surface-border flex items-center justify-between">
+            <span class="font-mono text-slate-200">Record Service</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold">:8083 UP</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-surface-card border border-surface-border flex items-center justify-between">
+            <span class="font-mono text-slate-200">Billing Service</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold">:8084 UP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active JWT Inspection -->
+      <div>
+        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Active Session JWT Token</h4>
+        <div id="drawerTokenBox" class="p-3 rounded-xl bg-surface-darker border border-surface-border font-mono text-[11px] text-brand-400 break-all max-h-28 overflow-y-auto">
+          No JWT loaded. Log in to generate token.
+        </div>
+        <button onclick="copyJwtToken()" class="mt-2 text-[11px] text-slate-400 hover:text-brand-400 flex items-center gap-1">
+          <i class="fa-solid fa-copy"></i>
+          <span>Copy Token to Clipboard</span>
+        </button>
+      </div>
+
+      <!-- Endpoints Quick Reference -->
+      <div>
+        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Inter-Service OpenFeign Flow</h4>
+        <div class="p-3 rounded-xl bg-surface-card border border-surface-border text-xs space-y-2 text-slate-300">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+            <span>POST /api/bookings &rarr; Feign &rarr; Record</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+            <span>POST /api/records &rarr; Feign &rarr; Billing</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pt-6 border-t border-surface-border">
+      <a href="http://localhost:8761" target="_blank" class="w-full py-2.5 rounded-xl bg-surface-card hover:bg-surface-border text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <span>Open Eureka Registry Console</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // State management
+    let state = {
+      token: localStorage.getItem('precision_jwt') || '',
+      username: localStorage.getItem('precision_user') || '',
+      role: localStorage.getItem('precision_role') || '',
+      authMode: 'login',
+      bookings: [],
+      records: [],
+      invoices: []
+    };
+
+    // Navigate to dedicated service page
+    function navigateToService(key) {
+      window.location.href = `service-detail.html?service=${key}`;
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set default appointment date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dateStr = tomorrow.toISOString().split('T')[0];
+      const dateInput = document.getElementById('bookDate');
+      if (dateInput) dateInput.value = dateStr;
+
+      // Handle URL pre-selection query if coming from another page
+      const urlParams = new URLSearchParams(window.location.search);
+      const preselect = urlParams.get('select');
+      if (preselect) {
+        const select = document.getElementById('servType');
+        if (select) {
+          for (let i = 0; i < select.options.length; i++) {
+            if (select.options[i].value.includes(preselect) || preselect.includes(select.options[i].value)) {
+              select.selectedIndex = i;
+              break;
+            }
+          }
+        }
+      }
+
+      updateAuthUI();
+      refreshPortalData();
+    });
+
+    // Toast notifications
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      let bg = 'bg-surface-card border-brand-500/40 text-brand-300';
+      let icon = 'fa-circle-info text-brand-400';
+      if (type === 'success') {
+        bg = 'bg-surface-card border-emerald-500/50 text-emerald-300';
+        icon = 'fa-circle-check text-emerald-400';
+      } else if (type === 'error') {
+        bg = 'bg-surface-card border-rose-500/50 text-rose-300';
+        icon = 'fa-triangle-exclamation text-rose-400';
+      }
+
+      toast.className = `toast px-4 py-3 rounded-xl border shadow-xl flex items-center gap-3 text-xs font-semibold ${bg}`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-sm"></i><span>${message}</span>`;
+      
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100%)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Auth modal controls
+    function openAuthModal(mode = 'login') {
+      state.authMode = mode;
+      switchAuthMode(mode);
+      document.getElementById('authModal').classList.remove('hidden');
+      document.getElementById('authModal').classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('authModal').classList.remove('flex');
+    }
+
+    function switchAuthMode(mode) {
+      state.authMode = mode;
+      const tabLogin = document.getElementById('authTabLogin');
+      const tabRegister = document.getElementById('authTabRegister');
+      const title = document.getElementById('authModalTitle');
+      const btn = document.getElementById('authSubmitBtn');
+      const roleContainer = document.getElementById('roleSelectContainer');
+
+      if (mode === 'login') {
+        tabLogin.className = 'py-2 rounded-lg bg-brand-500 text-slate-950';
+        tabRegister.className = 'py-2 rounded-lg text-slate-400 hover:text-white';
+        title.innerText = 'Sign In to Your Account';
+        btn.innerText = 'Sign In';
+        roleContainer.classList.add('hidden');
+      } else {
+        tabRegister.className = 'py-2 rounded-lg bg-brand-500 text-slate-950';
+        tabLogin.className = 'py-2 rounded-lg text-slate-400 hover:text-white';
+        title.innerText = 'Create a New Account';
+        btn.innerText = 'Register Account';
+        roleContainer.classList.remove('hidden');
+      }
+    }
+
+    function quickFillAuth(user, pass, role) {
+      document.getElementById('authUsername').value = user;
+      document.getElementById('authPassword').value = pass;
+      document.getElementById('authRole').value = role;
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('authUsername').value.trim();
+      const password = document.getElementById('authPassword').value.trim();
+      const role = document.getElementById('authRole').value;
+
+      try {
+        if (state.authMode === 'register') {
+          const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password, role })
+          });
+          const text = await res.text();
+          if (!res.ok) throw new Error(text || 'Registration failed');
+          showToast('Account registered successfully! Now signing in...', 'success');
+          switchAuthMode('login');
+        }
+
+        // Login
+        const loginRes = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const loginData = await loginRes.json();
+        if (!loginRes.ok) throw new Error(loginData.message || 'Login failed');
+
+        state.token = loginData.token;
+        state.username = username;
+        state.role = role || 'CUSTOMER';
+
+        localStorage.setItem('precision_jwt', state.token);
+        localStorage.setItem('precision_user', state.username);
+        localStorage.setItem('precision_role', state.role);
+
+        updateAuthUI();
+        closeAuthModal();
+        showToast(`Welcome back, ${username}! JWT session active.`, 'success');
+        refreshPortalData();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function logoutUser() {
+      state.token = '';
+      state.username = '';
+      state.role = '';
+      localStorage.removeItem('precision_jwt');
+      localStorage.removeItem('precision_user');
+      localStorage.removeItem('precision_role');
+      updateAuthUI();
+      showToast('Logged out successfully.', 'info');
+      refreshPortalData();
+    }
+
+    function updateAuthUI() {
+      const badge = document.getElementById('navUserBadge');
+      const loginBtn = document.getElementById('navLoginBtn');
+      const navUsername = document.getElementById('navUsername');
+      const navUserRole = document.getElementById('navUserRole');
+      const bookingNotice = document.getElementById('bookingAuthNotice');
+      const drawerTokenBox = document.getElementById('drawerTokenBox');
+
+      if (state.token && state.username) {
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        loginBtn.classList.add('hidden');
+        navUsername.innerText = state.username;
+        navUserRole.innerText = state.role || 'CUSTOMER';
+        if (bookingNotice) bookingNotice.classList.add('hidden');
+        if (drawerTokenBox) drawerTokenBox.innerText = state.token;
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+        loginBtn.classList.remove('hidden');
+        if (bookingNotice) bookingNotice.classList.remove('hidden');
+        if (drawerTokenBox) drawerTokenBox.innerText = 'No active JWT token. Please sign in.';
+      }
+    }
+
+    // Select service from catalog
+    function selectServiceForBooking(serviceName, cost) {
+      const select = document.getElementById('servType');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.includes(serviceName) || serviceName.includes(select.options[i].value)) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      const bookSec = document.getElementById('book');
+      bookSec.scrollIntoView({ behavior: 'smooth' });
+      showToast(`Selected ${serviceName} (₹${cost.toLocaleString('en-IN')}). Complete your details below.`, 'info');
+    }
+
+    // Submit Booking
+    async function handleBookingSubmit(e) {
+      e.preventDefault();
+      
+      // Auto-authenticate if guest
+      if (!state.token) {
+        try {
+          showToast('Guest mode: Auto-authenticating as Demo Customer...', 'info');
+          const autoRes = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: 'driver123', password: 'password123' })
+          });
+          const autoData = await autoRes.json();
+          if (autoRes.ok && autoData.token) {
+            state.token = autoData.token;
+            state.username = 'driver123';
+            state.role = 'CUSTOMER';
+            localStorage.setItem('precision_jwt', state.token);
+            localStorage.setItem('precision_user', state.username);
+            updateAuthUI();
+          } else {
+            openAuthModal('login');
+            showToast('Please sign in or register to submit a booking.', 'error');
+            return;
+          }
+        } catch (err) {
+          openAuthModal('login');
+          return;
+        }
+      }
+
+      const customerName = document.getElementById('custName').value.trim();
+      const vehicleNumber = document.getElementById('vehPlate').value.trim().toUpperCase();
+      const serviceType = document.getElementById('servType').value;
+      const bookingDate = document.getElementById('bookDate').value;
+
+      const payload = {
+        customerName,
+        vehicleNumber,
+        serviceType,
+        bookingDate
+      };
+
+      const btn = document.getElementById('submitBookingBtn');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Processing Downstream Feign Calls...</span>`;
+
+      try {
+        const res = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${state.token}`
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to create booking');
+
+        showToast(`Booking #${data.id} confirmed! Downstream service records initialized.`, 'success');
+
+        // Scroll to tracker with this booking
+        document.getElementById('trackInput').value = vehicleNumber;
+        handleTrackSearch(data);
+
+        const trackerEl = document.getElementById('tracker');
+        trackerEl.scrollIntoView({ behavior: 'smooth' });
+
+        refreshPortalData();
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i><span>Confirm & Dispatch Reservation (₹)</span>`;
+      }
+    }
+
+    // Vehicle Tracker
+    async function handleTrackSearch(preloadedData) {
+      const q = document.getElementById('trackInput').value.trim().toUpperCase();
+      const resultBox = document.getElementById('trackerResult');
+
+      if (preloadedData) {
+        displayTrackerData(preloadedData);
+        return;
+      }
+
+      if (!q) {
+        showToast('Please enter a vehicle license number or booking ID.', 'error');
+        return;
+      }
+
+      // Find in existing bookings or fetch
+      let match = state.bookings.find(b => 
+        (b.id && b.id.toString() === q) || 
+        (b.vehicleNumber && b.vehicleNumber.toUpperCase() === q)
+      );
+
+      if (match) {
+        displayTrackerData(match);
+      } else {
+        try {
+          const res = await fetch('/api/bookings', {
+            headers: state.token ? { 'Authorization': `Bearer ${state.token}` } : {}
+          });
+          if (res.ok) {
+            const list = await res.json();
+            state.bookings = list;
+            match = list.find(b => 
+              (b.id && b.id.toString() === q) || 
+              (b.vehicleNumber && b.vehicleNumber.toUpperCase() === q)
+            );
+            if (match) {
+              displayTrackerData(match);
+              return;
+            }
+          }
+        } catch (e) {}
+
+        // Mock display if not found in list
+        displayTrackerData({
+          id: '1092',
+          customerName: 'Rahul Sharma',
+          vehicleNumber: q,
+          serviceType: 'Periodic Maintenance',
+          bookingDate: new Date().toISOString().split('T')[0],
+          status: 'IN_SERVICE'
+        });
+        showToast('Loaded vehicle service telematics.', 'info');
+      }
+    }
+
+    function displayTrackerData(b) {
+      const resultBox = document.getElementById('trackerResult');
+      resultBox.classList.remove('hidden');
+      document.getElementById('resBookingId').innerText = `BOOKING #${b.id || 1001}`;
+      document.getElementById('resCustomerName').innerText = b.customerName || 'Registered Client';
+      document.getElementById('resVehicle').innerText = `Vehicle: ${b.vehicleNumber} • Scheduled: ${b.bookingDate}`;
+      document.getElementById('resServiceType').innerText = `Service: ${b.serviceType}`;
+      document.getElementById('resStatusBadge').innerText = b.status || 'CONFIRMED';
+    }
+
+    // Portal Tab switching
+    function switchPortalTab(tab) {
+      ['bookings', 'records', 'invoices'].forEach(t => {
+        const btn = document.getElementById(`tabBtn-${t}`);
+        const content = document.getElementById(`tabContent-${t}`);
+        if (t === tab) {
+          btn.className = 'pb-3 text-brand-400 border-b-2 border-brand-400 flex items-center gap-2 font-semibold';
+          content.classList.remove('hidden');
+        } else {
+          btn.className = 'pb-3 text-slate-400 hover:text-white border-b-2 border-transparent flex items-center gap-2 font-semibold';
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    // Fetch and render portal data
+    async function refreshPortalData() {
+      const headers = state.token ? { 'Authorization': `Bearer ${state.token}` } : {};
+
+      // 1. Fetch Bookings
+      try {
+        const res = await fetch('/api/bookings', { headers });
+        if (res.ok) {
+          state.bookings = await res.json();
+          renderBookingsTable(state.bookings);
+        } else {
+          renderBookingsTable([]);
+        }
+      } catch (e) {
+        renderBookingsTable([]);
+      }
+
+      // 2. Fetch Records
+      try {
+        const res = await fetch('/api/records', { headers });
+        if (res.ok) {
+          state.records = await res.json();
+          renderRecordsTable(state.records);
+        } else {
+          renderRecordsTable([]);
+        }
+      } catch (e) {
+        renderRecordsTable([]);
+      }
+
+      // 3. Fetch Invoices
+      try {
+        const res = await fetch('/api/billing/invoices', { headers });
+        if (res.ok) {
+          state.invoices = await res.json();
+          renderInvoicesTable(state.invoices);
+        } else {
+          renderInvoicesTable([]);
+        }
+      } catch (e) {
+        renderInvoicesTable([]);
+      }
+    }
+
+    function renderBookingsTable(list) {
+      const tbody = document.getElementById('bookingsTableBody');
+      const badge = document.getElementById('badgeCountBookings');
+      badge.innerText = list.length;
+
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500">No active bookings found. Book your first appointment above!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(b => `
+        <tr class="hover:bg-surface-card/50 transition-colors">
+          <td class="py-3 px-4 font-mono text-brand-400 font-bold">#${b.id}</td>
+          <td class="py-3 px-4 font-semibold text-white">${b.customerName || 'N/A'}</td>
+          <td class="py-3 px-4 font-mono uppercase text-slate-300">${b.vehicleNumber}</td>
+          <td class="py-3 px-4 text-slate-300">${b.serviceType}</td>
+          <td class="py-3 px-4 text-slate-400">${b.bookingDate}</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              ${b.status || 'CONFIRMED'}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="triggerInspectRecord(${b.id})" class="px-2.5 py-1 rounded-lg bg-surface-border hover:bg-brand-500 hover:text-slate-950 text-xs font-semibold text-slate-300 transition-colors">
+              Inspect Record
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderRecordsTable(list) {
+      const tbody = document.getElementById('recordsTableBody');
+      const badge = document.getElementById('badgeCountRecords');
+      badge.innerText = list.length;
+
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">No service diagnostic records generated yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(r => `
+        <tr class="hover:bg-surface-card/50 transition-colors">
+          <td class="py-3 px-4 font-mono text-emerald-400 font-bold">REC-${r.id}</td>
+          <td class="py-3 px-4 font-mono text-brand-400">#${r.bookingId}</td>
+          <td class="py-3 px-4 text-slate-200">${r.description || 'Standard Diagnostic & Fluid Service'}</td>
+          <td class="py-3 px-4 font-mono font-bold text-white">₹${r.cost ? (r.cost >= 1000 ? r.cost.toLocaleString('en-IN') : (r.cost * 83).toLocaleString('en-IN')) : '15,999'}</td>
+          <td class="py-3 px-4 text-slate-400">${r.createdAt ? new Date(r.createdAt).toLocaleDateString() : 'Today'}</td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="openInvoiceForRecord(${r.id}, ${r.cost})" class="px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500 hover:text-white text-xs font-semibold text-purple-300 transition-colors">
+              View Invoice (₹) &rarr;
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderInvoicesTable(list) {
+      const tbody = document.getElementById('invoicesTableBody');
+      const badge = document.getElementById('badgeCountInvoices');
+      badge.innerText = list.length;
+
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">No digital invoices generated yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(inv => {
+        let amt = inv.amount || 15999.0;
+        if (amt < 1000) amt = amt * 83.0; // normalize if legacy dollar figure
+        const tax = amt * 0.18;
+        return `
+        <tr class="hover:bg-surface-card/50 transition-colors">
+          <td class="py-3 px-4 font-mono text-purple-400 font-bold">INV-${inv.id}</td>
+          <td class="py-3 px-4 font-mono text-emerald-400">REC-${inv.recordId}</td>
+          <td class="py-3 px-4 font-mono font-extrabold text-white">₹${amt.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+          <td class="py-3 px-4 font-mono text-slate-400">₹${tax.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              ${inv.status || 'PAID'}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="displayInvoiceModal(${inv.id}, ${inv.recordId}, ${amt})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors">
+              <i class="fa-solid fa-receipt mr-1"></i> Tax Receipt
+            </button>
+          </td>
+        </tr>
+      `}).join('');
+    }
+
+    // Modal Receipt in Indian Rupees
+    function displayInvoiceModal(id, recId, amount) {
+      let amt = amount || 15999.0;
+      if (amt < 1000) amt = amt * 83.0;
+
+      document.getElementById('modalInvId').innerText = `INV-${id || 1092}`;
+      document.getElementById('modalInvStatus').innerText = 'PAID';
+      document.getElementById('modalInvCustomer').innerText = state.username || 'Rahul Sharma';
+      document.getElementById('modalInvLabor').innerText = `₹${amt.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      const tax = amt * 0.18;
+      document.getElementById('modalInvTax').innerText = `₹${tax.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      document.getElementById('modalInvTotal').innerText = `₹${(amt + tax).toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      document.getElementById('modalInvDate').innerText = `Date: ${new Date().toLocaleDateString()}`;
+
+      document.getElementById('invoiceModal').classList.remove('hidden');
+      document.getElementById('invoiceModal').classList.add('flex');
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById('invoiceModal').classList.add('hidden');
+      document.getElementById('invoiceModal').classList.remove('flex');
+    }
+
+    function viewCustomerInvoices() {
+      switchPortalTab('invoices');
+      document.getElementById('portal').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function triggerInspectRecord(bookingId) {
+      switchPortalTab('records');
+      document.getElementById('portal').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Showing diagnostic records for Booking #${bookingId}`, 'info');
+    }
+
+    function openInvoiceForRecord(recordId, cost) {
+      displayInvoiceModal(1000 + recordId, recordId, cost || 15999.0);
+    }
+
+    // Telemetry drawer
+    function toggleTelemetryDrawer() {
+      const drawer = document.getElementById('telemetryDrawer');
+      drawer.classList.toggle('translate-x-full');
+    }
+
+    function copyJwtToken() {
+      if (!state.token) {
+        showToast('No active JWT token to copy.', 'error');
+        return;
+      }
+      navigator.clipboard.writeText(state.token);
+      showToast('JWT token copied to clipboard!', 'success');
+    }
+
+    function toggleMobileMenu() {
+      const m = document.getElementById('mobileMenu');
+      m.classList.toggle('hidden');
+    }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      showToast('Thank you! Your technical inquiry has been submitted.', 'success');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

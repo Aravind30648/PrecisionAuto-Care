@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Directory — Precision Auto Care</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+            surface: {
+              darker: '#090d16',
+              dark: '#0f172a',
+              card: '#17223b',
+              border: '#243456',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: linear-gradient(135deg, rgba(23, 34, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      backdrop-filter: blur(10px);
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.15);
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- TOP STRIP -->
+  <div class="bg-surface-dark border-b border-surface-border text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Enterprise Microservices SOA Active
+        </span>
+        <span class="text-slate-400 hidden sm:inline">Transparent Rupee (₹) Pricing Across All Services</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-300">
+        <a href="index.html#portal" class="hover:text-brand-400 text-xs font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-gauge"></i> Customer Portal
+        </a>
+        <a href="index.html" class="hover:text-brand-400 text-xs font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-house"></i> Main Portal
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 to-cyan-400 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-lg group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-gauge-high"></i>
+        </div>
+        <div>
+          <span class="text-xl font-bold tracking-tight text-white block">PRECISION<span class="text-brand-400 font-light">AUTO</span></span>
+          <span class="text-[10px] tracking-widest uppercase text-slate-400 block -mt-1 font-semibold">Enterprise Care & Fleet</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="index.html" class="hover:text-brand-400 transition-colors">Home</a>
+        <a href="services.html" class="text-brand-400 font-bold transition-colors">All Services</a>
+        <a href="index.html#book" class="hover:text-brand-400 transition-colors">Book Online</a>
+        <a href="index.html#tracker" class="hover:text-brand-400 transition-colors">Track Vehicle</a>
+        <a href="index.html#portal" class="hover:text-brand-400 transition-colors">Customer Portal</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html#book" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-cyan-500 text-slate-950 font-bold text-sm shadow-lg hover:opacity-95 transition-all">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Schedule Service</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="flex-grow py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    
+    <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Complete Catalog</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white">Automotive & Telematics Services</h1>
+      <p class="text-slate-400 text-base">Select any service card below to open its dedicated technical diagnostic procedure, parts breakdown, and transparent Rupee (₹) pricing.</p>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="max-w-2xl mx-auto mb-12">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+        <input type="text" id="serviceSearch" onkeyup="filterServices()" placeholder="Search services (e.g. ECU, Oil, Brake, High-Voltage, Fleet)..."
+          class="w-full pl-11 pr-4 py-3 rounded-xl bg-surface-dark border border-surface-border focus:border-brand-500 focus:outline-none text-white text-sm">
+      </div>
+    </div>
+
+    <!-- 6 Services Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="servicesGrid">
+      
+      <!-- 1 -->
+      <a href="service-detail.html?service=engine-diagnostics" class="service-item glass-card rounded-2xl p-6 flex flex-col justify-between block group" data-title="Engine Diagnostics & ECU Performance Tuning">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-400 block mb-1">OBD-II & Dyno Calibrated</span>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">Engine Diagnostics & ECU Tuning</h3>
+          <p class="text-sm text-slate-400 mb-4">Deep electronic OBD-II scanning, sensor validation, telemetry logs, and custom dyno ECU mapping.</p>
+          <ul class="text-xs text-slate-300 space-y-2 mb-6">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Live CAN-bus telemetry extraction</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Air-fuel ratio & boost optimization</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Full diagnostic certificate</li>
+          </ul>
+        </div>
+        <div class="pt-4 border-t border-surface-border flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 block">Est. Cost</span>
+            <span class="text-xl font-extrabold text-white font-mono">₹11,999</span>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-lg bg-surface-border group-hover:bg-brand-500 group-hover:text-slate-950 text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5">
+            <span>View Full Details</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- 2 -->
+      <a href="service-detail.html?service=periodic-maintenance" class="service-item glass-card rounded-2xl p-6 flex flex-col justify-between block group" data-title="Full Periodic Maintenance & Fluid Renewal">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-oil-can"></i>
+          </div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block mb-1">OEM Factory Protocol</span>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Full Periodic Maintenance</h3>
+          <p class="text-sm text-slate-400 mb-4">OEM factory-spec oil service, spark plug renewals, multipoint safety inspection, and fluid top-up.</p>
+          <ul class="text-xs text-slate-300 space-y-2 mb-6">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Motul synthetic oil & flush</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Triple filter element renewal</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>75-point multipoint audit</li>
+          </ul>
+        </div>
+        <div class="pt-4 border-t border-surface-border flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 block">Est. Cost</span>
+            <span class="text-xl font-extrabold text-white font-mono">₹15,999</span>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-lg bg-surface-border group-hover:bg-brand-500 group-hover:text-slate-950 text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5">
+            <span>View Full Details</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- 3 -->
+      <a href="service-detail.html?service=brake-suspension" class="service-item glass-card rounded-2xl p-6 flex flex-col justify-between block group" data-title="Precision Brakes & Adaptive Suspension Overhaul">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-compact-disc"></i>
+          </div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400 block mb-1">High-Performance Safety</span>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Brakes & Suspension Overhaul</h3>
+          <p class="text-sm text-slate-400 mb-4">Rotor resurfacing, ceramic pad installation, caliper rebuild, and adaptive air suspension calibration.</p>
+          <ul class="text-xs text-slate-300 space-y-2 mb-6">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Ceramic low-dust pads</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Digital rotor run-out check</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Air-suspension height rebalance</li>
+          </ul>
+        </div>
+        <div class="pt-4 border-t border-surface-border flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 block">Est. Cost</span>
+            <span class="text-xl font-extrabold text-white font-mono">₹21,999</span>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-lg bg-surface-border group-hover:bg-brand-500 group-hover:text-slate-950 text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5">
+            <span>View Full Details</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- 4 -->
+      <a href="service-detail.html?service=ev-care" class="service-item glass-card rounded-2xl p-6 flex flex-col justify-between block group" data-title="EV & Hybrid High-Voltage Battery Telematics">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-purple-400 block mb-1">High-Voltage Certified</span>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">EV & Hybrid High-Voltage Care</h3>
+          <p class="text-sm text-slate-400 mb-4">Cell degradation testing, thermal management system maintenance, and regenerative braking check.</p>
+          <ul class="text-xs text-slate-300 space-y-2 mb-6">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>1,000V DC isolation testing</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Dielectric glycol loop flush</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Cell delta-V SoH diagnostic</li>
+          </ul>
+        </div>
+        <div class="pt-4 border-t border-surface-border flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 block">Est. Cost</span>
+            <span class="text-xl font-extrabold text-white font-mono">₹26,499</span>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-lg bg-surface-border group-hover:bg-brand-500 group-hover:text-slate-950 text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5">
+            <span>View Full Details</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- 5 -->
+      <a href="service-detail.html?service=transmission-service" class="service-item glass-card rounded-2xl p-6 flex flex-col justify-between block group" data-title="Transmission & Driveline Service">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-gear"></i>
+          </div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block mb-1">Mechatronic Precision</span>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">Transmission & Driveline Service</h3>
+          <p class="text-sm text-slate-400 mb-4">Dual-clutch (PDK/DSG) fluid replacement, differential gear oil renewal, and computer shift adaptation.</p>
+          <ul class="text-xs text-slate-300 space-y-2 mb-6">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>OEM low-shear synthetic fluid</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Internal & mechatronic filters</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Clutch bite adaptation calibration</li>
+          </ul>
+        </div>
+        <div class="pt-4 border-t border-surface-border flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 block">Est. Cost</span>
+            <span class="text-xl font-extrabold text-white font-mono">₹19,999</span>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-lg bg-surface-border group-hover:bg-brand-500 group-hover:text-slate-950 text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5">
+            <span>View Full Details</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- 6 -->
+      <a href="service-detail.html?service=fleet-care" class="service-item glass-card rounded-2xl p-6 flex flex-col justify-between block group" data-title="Commercial Fleet Preventative Care">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+          </div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 block mb-1">Enterprise Logistics Uptime</span>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-rose-400 transition-colors">Commercial Fleet Preventative Care</h3>
+          <p class="text-sm text-slate-400 mb-4">Commercial vehicle maintenance, regulatory safety compliance, priority express bay turnaround, and monthly billing.</p>
+          <ul class="text-xs text-slate-300 space-y-2 mb-6">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Priority 4-hour bay allocation</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Consolidated Net-30 invoicing</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Batch API Gateway ingestion</li>
+          </ul>
+        </div>
+        <div class="pt-4 border-t border-surface-border flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 block">Est. Cost</span>
+            <span class="text-xl font-extrabold text-white font-mono">₹34,999</span>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-lg bg-surface-border group-hover:bg-brand-500 group-hover:text-slate-950 text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5">
+            <span>View Full Details</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </span>
+        </div>
+      </a>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-surface-darker border-t border-surface-border py-8 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span>Precision Auto Care &copy; 2026. Enterprise Automotive Solutions.</span>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-brand-400">Main Portal</a>
+        <a href="services.html" class="hover:text-brand-400 text-brand-400 font-bold">Services Directory</a>
+        <a href="http://localhost:8761" target="_blank" class="hover:text-brand-400">Eureka Registry (:8761)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterServices() {
+      const q = document.getElementById('serviceSearch').value.toLowerCase();
+      const items = document.querySelectorAll('.service-item');
+      items.forEach(el => {
+        const text = el.getAttribute('data-title').toLowerCase() + ' ' + el.innerText.toLowerCase();
+        if (text.includes(q)) {
+          el.style.display = 'flex';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
